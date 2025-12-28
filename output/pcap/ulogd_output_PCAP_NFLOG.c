@@ -510,16 +510,16 @@ static int reopen_file(struct ulogd_pluginstance *pi)
 
 	if (!empty) {
 		return 0;
-	} else {
-		ulogd_log(ULOGD_NOTICE, "Output '%s' is empty. To write header\n", filename);
 	}
-	
+	ulogd_log(ULOGD_NOTICE, "Output '%s' is empty. To write header\n", filename);
 	if (write_pcap_header(data->output_file) < 0) {
 		ulogd_log(ULOGD_ERROR, "Cannot write header to file '%s'\n", filename);
 		fclose(data->output_file);
 		data->output_file = NULL;
 		return -ENOSPC;
 	}
+	if (pi->config_kset->ces[1].u.value)
+		fflush(of);
 	return 0;
 }
 
