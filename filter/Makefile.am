@@ -4,15 +4,20 @@ include $(top_srcdir)/Make_global.am
 
 AM_CPPFLAGS += ${LIBNFNETLINK_CFLAGS}
 
-pkglib_LTLIBRARIES = ulogd_filter_IFINDEX.la ulogd_filter_PWSNIFF.la \
+pkglib_LTLIBRARIES = ulogd_filter_PWSNIFF.la \
 			 ulogd_filter_PRINTPKT.la ulogd_filter_PRINTFLOW.la \
 			 ulogd_filter_IP2STR.la ulogd_filter_IP2BIN.la \
 			 ulogd_filter_HWHDR.la ulogd_filter_MARK.la \
 			 ulogd_filter_IP2HBIN.la
 
+if BUILD_NFLOG
+pkglib_LTLIBRARIES += ulogd_filter_IFINDEX.la 
+
 ulogd_filter_IFINDEX_la_SOURCES = ulogd_filter_IFINDEX.c
 ulogd_filter_IFINDEX_la_LDFLAGS = -avoid-version -module
 ulogd_filter_IFINDEX_la_LIBADD  = ${LIBNFNETLINK_LIBS}
+endif
+
 
 ulogd_filter_PWSNIFF_la_SOURCES = ulogd_filter_PWSNIFF.c
 ulogd_filter_PWSNIFF_la_LDFLAGS = -avoid-version -module
