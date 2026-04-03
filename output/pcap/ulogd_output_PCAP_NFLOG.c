@@ -242,7 +242,7 @@ static uint64_t u32_to_be64(uint32_t x) {
 
 static int write_pcap_nflog_packet(struct ulogd_pluginstance *pi, FILE *of)
 {
-	char buffer[4096];
+	char buffer[32768];
 	char *buf_ptr = buffer;
 	const char *buf_end = buffer + sizeof(buffer);
 #ifdef BUILD_NFCT
